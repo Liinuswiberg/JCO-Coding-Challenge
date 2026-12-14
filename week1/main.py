@@ -76,6 +76,9 @@ def render(template: str, data_raw: str):
                 statementValue = " ".join(statementValue.split()).split(" ")
                 # I am assuming we should only have 3 values in this dict, if we have more, we cooked'
                 if len(statementValue) != 3:
+                    dirty_template = dirty_template.replace(
+                        dirty_template[start_opening : end_closening + 2], "", 1
+                    )
                     break
 
                 # The result that has compounded after all loops
